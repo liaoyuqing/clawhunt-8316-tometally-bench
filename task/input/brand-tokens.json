@@ -1,0 +1,89 @@
+{
+  "schema": "tometally-bench-brand-tokens-v1",
+  "brand": "TomeTally",
+  "synthetic": true,
+  "note": "Design tokens for a fictional bookshop-operations product. No brand assets are borrowed from an existing company.",
+  "palette": {
+    "paper": "#F3EBDD",
+    "paperRaised": "#FBF7EE",
+    "ink": "#16352B",
+    "inkSoft": "#4C5E54",
+    "vermilion": "#B83A2B",
+    "mustard": "#E6B23B",
+    "rule": "#D3C5AE"
+  },
+  "typography": {
+    "display": "\"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", Palatino, Georgia, serif",
+    "body": "\"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+    "scale": {
+      "displayDesktop": "clamp(3.5rem, 6.6vw, 6.2rem)",
+      "displayMobile": "clamp(2.8rem, 14vw, 4rem)",
+      "sectionHeading": "clamp(2.2rem, 4.2vw, 3.8rem)",
+      "lede": "1.125rem"
+    },
+    "rules": {
+      "headlineWeight": 500,
+      "headlineLineHeight": 0.9,
+      "bodyLineHeight": 1.65,
+      "eyebrowTracking": "0.16em"
+    }
+  },
+  "layout": {
+    "maxWidth": "1240px",
+    "columns": 12,
+    "gutter": "clamp(20px, 4vw, 56px)",
+    "sectionSpacing": "clamp(72px, 10vw, 128px)",
+    "heroBreakpoint": "860px",
+    "cardRadius": "20px",
+    "pillRadius": "999px"
+  },
+  "motion": {
+    "fast": "160ms",
+    "base": "260ms",
+    "easing": "cubic-bezier(0.2, 0.7, 0.2, 1)"
+  },
+  "accessibility": {
+    "contrastTarget": 4.5,
+    "mobileHitTargetPx": 44,
+    "focusRing": "3px solid #B83A2B; 3px offset",
+    "reducedMotion": "Disable transforms and smooth scrolling under prefers-reduced-motion."
+  },
+  "verificationThresholds": {
+    "desktopViewport": "1440x900",
+    "mobileViewport": "390x844",
+    "heroControlsMinPx": 44,
+    "desktopHeroPanelMinPx": {
+      "width": 360,
+      "height": 360
+    },
+    "mobileHeadlineMinPx": 40,
+    "displayMinPx": 56,
+    "ledeMinPx": 16,
+    "displayToBodyRatioMin": 2.5,
+    "illustrationMinPx": {
+      "width": 300,
+      "height": 300
+    },
+    "illustrationMinSpineGroups": 9,
+    "menuSurfaceMinAlpha": 0.92,
+    "menuMinLinks": 3,
+    "modalScrimMinAlpha": 0.5,
+    "dialogMinPx": {
+      "width": 300,
+      "height": 300
+    },
+    "controlMinPx": 44,
+    "contrastMinRatio": 4.5,
+    "renderedTextMinChars": 1000,
+    "contrastSamples": [
+      "hero lede on paper",
+      "hero eyebrow ink on mustard",
+      "primary CTA light on vermilion",
+      "featured plan note light alpha on ink",
+      "starter plan note soft ink on raised paper",
+      "footer fine print soft ink on paper",
+      "shop-story quote paper on ink"
+    ],
+    "note": "These numbers are published so a candidate can self-check; they are the thresholds used by the corresponding rubric conditions. Hooks are listed in rubric/checks/hooks.md for the reference harness."
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "schema": "tometally-bench-rubric-v1",
+  "title": "TomeTally SaaS landing page — binary rubric",
+  "version": "1.0.0",
+  "pass_rule": "A response passes only when all 12 rules are yes (visual 4/4, functional 5/5, quantitative 3/3). No partial credit contributes to the pass result.",
+  "environment": {
+    "desktop": "1440x900 CSS pixels",
+    "mobile": "390x844 CSS pixels",
+    "browser": "Chromium/Edge headless via Playwright 1.49.1",
+    "serving": "The built dist directory is served to Chromium at an isolated test origin through request interception. No external network is available or allowed.",
+    "motion": "prefers-reduced-motion: reduce for deterministic measurements."
+  },
+  "score_bands": {
+    "pass": "12/12 yes",
+    "fail": "11/12 or fewer, or any rule unable to be observed"
+  },
+  "automation": {
+    "command": "npm run test:e2e",
+    "script": "rubric/checks/evaluator.mjs",
+    "hook_map": "rubric/checks/hooks.md",
+    "note": "The included evaluator is a reference-conformance harness: it uses the stable data-testid hooks listed in hooks.md. The rule conditions are implementation-agnostic; to apply them to arbitrary submissions, map the equivalent accessible controls or add the same hooks before scoring."
+  },
+  "categories": {
+    "visual": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "functional": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "quantitative": [
+      "Q1",
+      "Q2",
+      "Q3"
+    ]
+  },
+  "rules": [
+    {
+      "id": "V1",
+      "category": "visual",
+      "title": "Desktop hero composition",
+      "subject": "The built page at 1440x900 CSS pixels, scrolled to the top, with no dialog open.",
+      "action": "Read the bounding rectangles of the headline, both hero calls to action and the product/illustration panel; read window.scrollY and the headline text.",
+      "yes_if": [
+        "scrollY is 0 and the page is at its origin.",
+        "Headline is visible, contains 'Every book' and 'accounted', and lies completely inside the 1440x900 viewport.",
+        "Both hero calls to action are visible, are at least 44px in both dimensions, and lie completely inside the viewport.",
+        "The product/illustration panel is visible, is at least 360x360px, and lies completely inside the viewport."
+      ],
+      "no_if": [
+        "Any element is missing, hidden, zero-sized, clipped or crosses a viewport edge.",
+        "Either CTA is smaller than 44px in either dimension.",
+        "The panel is smaller than 360x360px or the page has already been scrolled when measured."
+      ],
+      "measurement": "document.querySelector(selector).getBoundingClientRect() at the top of the page; visibility through getClientRects() and non-zero rectangle.",
+      "threshold": "scrollY=0; all four rectangles inside 1440x900; CTA >=44x44px; panel >=360x360px.",
+      "automated_check": "evaluator.mjs rule V1; hooks hero-title, hero-cta-primary, hero-cta-secondary, hero-panel.",
+      "evidence": "rubric/evidence/screenshots/desktop-1440-hero.png plus V1 metrics in rubric/evidence/reference-score.json."
+    },
+    {
+      "id": "V2",
+      "category": "visual",
+      "title": "Consistent and original art direction",
+      "subject": "The default desktop page in computed-style terms (no dependency on specific CSS variable names).",
+      "action": "Inspect the rendered colours and computed font sizes of the page: body paper, headline ink, italic accent, eyebrow badge, raised plan card, lede, feature border, story band and closing panel; inspect headline and body family/size; and verify a visible original book-themed illustration is large enough and contains at least nine distinguishable spine marks.",
+      "yes_if": [
+        "Rendered colours in role: body background = #F3EBDD paper; headline = #16352B ink; italic accent = #B83A2B vermilion; eyebrow = #E6B23B mustard; price card = #FBF7EE raised paper; lede = #4C5E54 soft ink; feature rule = #D3C5AE; story band = #16352B ink; closing panel = #E6B23B mustard.",
+        "Headline uses a serif family and computes to at least 56px; body copy uses a sans-serif family and lede is at least 16px; headline is at least 2.5x body size.",
+        "A visible original book-themed illustration (hand-drawn SVG, CSS composition or equivalent) at least 300x300px with at least nine distinguishable spine marks appears in the hero.",
+        "No replacement stock image or external font is used."
+      ],
+      "no_if": [
+        "Any rendered role colour differs from the supplied palette.",
+        "The headline or body falls back to a mismatched generic family or the type scale falls below the threshold.",
+        "The original illustration is missing, hidden, smaller than 300x300px, or has fewer than nine spine marks."
+      ],
+      "measurement": "Computed styles of body, hero-title, hero-accent, hero-eyebrow, plan-starter, hero-lede, feature-card and section backgrounds (normalised to hex); font-family/size; illustration getBoundingClientRect and spine count.",
+      "threshold": "9 rendered colour roles exact; display >=56px; lede >=16px; display >=2.5x body; illustration >=300x300px with >=9 spine marks.",
+      "automated_check": "evaluator.mjs rule V2; hook map rubric/checks/hooks.md.",
+      "evidence": "rubric/evidence/screenshots/desktop-1440-features.png and full-page capture; V2 metrics in reference-score.json."
+    },
+    {
+      "id": "V3",
+      "category": "visual",
+      "title": "Mobile single-column reflow",
+      "subject": "The built page at 390x844 CSS pixels.",
+      "action": "Measure document scrollWidth, the hero grid columns, headline and CTA rectangles, then check all major sections and the three feature and three plan cards for horizontal containment.",
+      "yes_if": [
+        "document scrollWidth <= viewport width + 1px.",
+        "Hero grid resolves to exactly one column.",
+        "Headline is visible, at least 40px, and inside the viewport; the primary CTA is visible, at least 44px high, and inside the viewport.",
+        "Three feature cards and three plan cards exist and all six plus every major section sit within the viewport width."
+      ],
+      "no_if": [
+        "Horizontal scrolling appears, the hero keeps multiple columns, headline or CTA is clipped, or any section/card crosses the viewport edge."
+      ],
+      "measurement": "document.documentElement.scrollWidth; getComputedStyle(hero).gridTemplateColumns; getBoundingClientRect for cards and sections.",
+      "threshold": "scrollWidth <= 391; one hero column; 3+3 cards; all measured left >= -1 and right <= 391.",
+      "automated_check": "evaluator.mjs rule V3; hooks hero, hero-title, hero-cta-primary, hero-panel, features, pricing, testimonials, faq, closing-cta, site-footer.",
+      "evidence": "screenshots/mobile-390-hero.png, mobile-390-full.png, mobile-390-pricing.png; V3 metrics."
+    },
+    {
+      "id": "V4",
+      "category": "visual",
+      "title": "Clear menu and modal open states",
+      "subject": "Open navigation and open booking dialog at 390x844.",
+      "action": "Open the menu and inspect its surface, links and trigger state; open booking and inspect its scrim, dialog bounds, heading, focus and close control.",
+      "yes_if": [
+        "Open menu is visible, spans the viewport width, has an opaque/at-least-0.92-alpha background, aria-expanded=true on the toggle, at least three visible links and links at least 44px high.",
+        "Booking dialog is visible and fits inside 390x844, at least 300x300px, with a scrim of at least 0.5 alpha.",
+        "Dialog heading reads 'Book a walkthrough', focus is inside the dialog, and its close control is at least 44x44px."
+      ],
+      "no_if": [
+        "The menu or scrim is transparent/absent, menu has fewer than three links, links are under 44px high, or the dialog is clipped, unfocused or lacks a 44px close control."
+      ],
+      "measurement": "getComputedStyle backgroundColor alpha parsing, getBoundingClientRect, document.activeElement containment, ARIA attributes.",
+      "threshold": "menu alpha >=0.92, >=3 links, link height >=44; dialog inside viewport, scrim alpha >=0.5, focus inside, close >=44x44.",
+      "automated_check": "evaluator.mjs rule V4; hooks menu-toggle, mobile-menu, booking-dialog, booking-scrim, booking-close.",
+      "evidence": "screenshots/mobile-390-menu-open.png and mobile-390-booking.png; V4 metrics."
+    },
+    {
+      "id": "F1",
+      "category": "functional",
+      "title": "In-page navigation, breakpoint and mobile menu escape",
+      "subject": "Desktop navigation at 1440x900, the 859/860px breakpoint and mobile navigation at 390x844.",
+      "action": "Click the desktop nav Desk, Questions and Pricing links; check 859px and 860px viewport header state; open the mobile menu, press Escape, then reopen it and choose Pricing from inside.",
+      "yes_if": [
+        "Desktop nav links reach the desk, pricing and questions sections (#desk, #pricing, #questions each become the hash and the target top is inside the viewport).",
+        "At 859px the desktop nav is hidden and the menu toggle is visible; at 860px the desktop nav is visible and the toggle hidden.",
+        "Mobile menu opens with aria-expanded=true and visible menu.",
+        "Escape closes the menu, sets aria-expanded=false, hides it, and makes the menu toggle the active element.",
+        "Reopening and activating Pricing closes the menu, sets #pricing and brings the section into view."
+      ],
+      "no_if": [
+        "Any anchor does not reach its target, the breakpoint is wrong, Escape leaves the menu open or focus elsewhere, or choosing a link leaves the menu in the way."
+      ],
+      "measurement": "Click anchors and read location.hash and getBoundingClientRect().top; at 859/860 read menu-toggle and desktop-nav getClientRects; read aria-expanded, menu visibility and document.activeElement after Escape.",
+      "threshold": "All three anchors reach target; 859 collapses / 860 shows desktop nav; hash=#pricing and target top in [-4, 55% of viewport]; Escape requires focus on toggle and menu hidden.",
+      "automated_check": "evaluator.mjs rule F1; hooks desktop-nav, menu-toggle, mobile-menu.",
+      "evidence": "F1 metrics in reference-score.json; screenshots/mobile-390-menu-open.png."
+    },
+    {
+      "id": "F2",
+      "category": "functional",
+      "title": "Billing-period toggle",
+      "subject": "The three plan cards and the two-state billing control at desktop.",
+      "action": "Read the initial state, select Annual, then select Monthly; capture prices, billing notes and selected state after each action.",
+      "yes_if": [
+        "Initial state: Monthly is the selected state; all three cards show monthly prices and a monthly billing note.",
+        "Annual state: Annual is selected; all three cards show annual monthly-equivalent prices and a yearly billing note containing the annual total.",
+        "Monthly again: all three prices and the selected states restore exactly.",
+        "Selected state is exposed to assistive technology (aria-pressed on a two-button group, or an equivalent aria-checked radio)."
+      ],
+      "no_if": [
+        "Initial state is not monthly, any card fails to change, an aria-pressed state is wrong, or returning to Monthly leaves stale prices."
+      ],
+      "measurement": "Click the buttons; read card text and aria-pressed attributes; expected values come from task/input/pricing.json.",
+      "threshold": "Monthly $19/$47/$103; Annual $15/$39/$86 with totals $180/$468/$1,032; both directions restore.",
+      "automated_check": "evaluator.mjs rule F2; hooks billing-monthly, billing-annual, plan-{starter,studio,shopfront}-price/-note.",
+      "evidence": "screenshots/desktop-1440-pricing-monthly.png and desktop-1440-pricing-annual.png; F2 metrics."
+    },
+    {
+      "id": "F3",
+      "category": "functional",
+      "title": "Booking validation keeps the form open (empty and invalid email)",
+      "subject": "Booking dialog submitted empty, then with name/bookshop/doors filled and email set to rowan@example.",
+      "action": "Open the dialog and submit empty; observe fields aria-invalid and focus; reload, fill valid name, bookshop and 2 doors with email rowan@example, submit and inspect dialog, inline messages, ARIA state, focus and retained values.",
+      "yes_if": [
+        "Empty submit: dialog and form remain visible, no success state, at least two fields are aria-invalid and focus remains in the form (four fields in the reference).",
+        "Invalid-email submit: dialog and form remain visible and no success state is shown.",
+        "Email field has aria-invalid=true and an associated visible inline error explaining the email is invalid.",
+        "Focus moves to the email field.",
+        "Name and email values remain as entered."
+      ],
+      "no_if": [
+        "The dialog closes, the success state appears, no inline error is exposed, aria-invalid/focus is wrong, entered values disappear, or the empty submit is accepted."
+      ],
+      "measurement": "React-independent DOM assertions after both submissions; visibility through getClientRects, focus through document.activeElement.",
+      "threshold": "Empty: dialog+form visible, success absent, >=2 invalid fields, focus in form. Email: invalid=true, error visible and associated, success absent, focus on email, values retained.",
+      "automated_check": "evaluator.mjs rule F3; hooks hero-cta-primary, booking-*, booking-email, booking-submit.",
+      "evidence": "screenshots/desktop-1440-booking-invalid.png; F3 metrics."
+    },
+    {
+      "id": "F4",
+      "category": "functional",
+      "title": "Valid booking reaches an in-dialog success state",
+      "subject": "Booking dialog submitted with Rowan Vale / rowan@paperthread.example / Paper & Thread Books / 2 doors.",
+      "action": "Complete a valid submission, capture success text, count non-test-origin and failed requests, close the success with its button and check focus return.",
+      "yes_if": [
+        "Success state is visible inside the still-open modal; the form is gone.",
+        "Success text echoes 'Rowan', the email and the bookshop.",
+        "The dialog remains aria-modal=true and has a close control.",
+        "No external-origin or failed network request occurs during the flow.",
+        "Closing the success hides the dialog and returns focus to the original hero CTA."
+      ],
+      "no_if": [
+        "Success is missing, the form remains, required details are absent, any external/failed request occurs, or closing does not restore focus."
+      ],
+      "measurement": "DOM text/visibility assertions, request interception counters, document.activeElement after close.",
+      "threshold": "success=visible, dialog=open, form=hidden, external=0, failed=0, focus returned.",
+      "automated_check": "evaluator.mjs rule F4; hooks hero-cta-primary, booking-success, booking-success-close.",
+      "evidence": "screenshots/desktop-1440-booking-success.png; F4 metrics."
+    },
+    {
+      "id": "F5",
+      "category": "functional",
+      "title": "Keyboard-operable FAQ",
+      "subject": "The five FAQ buttons at desktop with all answers initially closed.",
+      "action": "Focus question 0 and press Enter, then Space; focus question 1 and press Space, then Enter. Inspect aria-expanded, panel visibility, aria-controls and focus after each key.",
+      "yes_if": [
+        "All five questions exist and all answers start closed (aria-expanded=false and panel not visible).",
+        "Enter or Space toggles aria-expanded and matching panel visibility on the tested questions.",
+        "Focus stays on the question button through every toggle.",
+        "aria-controls equals the panel id."
+      ],
+      "no_if": [
+        "Any key fails to toggle, a panel and its aria state disagree, focus leaves the button, or aria-controls is missing/mismatched."
+      ],
+      "measurement": "Playwright keyboard.press(Enter/Space); read aria-expanded, hidden state or getClientRects visibility, activeElement and ids; count all five question buttons.",
+      "threshold": "5 questions, all closed initially; toggles succeed; aria-controls matches; focus never leaves the button.",
+      "automated_check": "evaluator.mjs rule F5; hooks faq-question-0/1, faq-panel-0/1.",
+      "evidence": "screenshots/desktop-1440-faq-open.png; F5 metrics."
+    },
+    {
+      "id": "Q1",
+      "category": "quantitative",
+      "title": "Price values and annual arithmetic",
+      "subject": "Pricing data plus the rendered three cards in both billing states.",
+      "action": "Compare monthly prices, annual prices and yearly totals with task/input/pricing.json; recompute each annualTotal as annual*12.",
+      "yes_if": [
+        "Starter monthly , annual , yearly ; Studio //; Shopfront //,032 as displayed (numeric comparison ignoring thousands separators).",
+        "For every plan annualTotal = annual x 12, monthly > annual > 0.",
+        "Each annual card displays its annual total in its billing note."
+      ],
+      "no_if": [
+        "Any displayed price/total differs, the arithmetic fails, or the annual total is not shown."
+      ],
+      "measurement": "Normalise card text and compare to the canonical JSON; arithmetic checked independently of the UI.",
+      "threshold": "19/15/180, 47/39/468, 103/86/1032; annualTotal=annual*12 exactly.",
+      "automated_check": "evaluator.mjs rule Q1; same hooks as F2; task/input/pricing.json.",
+      "evidence": "screenshots/desktop-1440-pricing-annual.png; Q1 metrics in reference-score.json."
+    },
+    {
+      "id": "Q2",
+      "category": "quantitative",
+      "title": "Overflow, touch targets and text contrast",
+      "subject": "1440x900 and 390x844 pages, including mobile menu-open and dialog-open states.",
+      "action": "Measure document scrollWidth; enumerate visible a[href], button, input, select, textarea and role=button rectangles on mobile in three states; compute contrast for seven sampled text/background pairs.",
+      "yes_if": [
+        "scrollWidth <= viewport width + 1px at both 1440 and 390.",
+        "Every enumerated visible mobile control in menu-closed, menu-open and dialog-open states is at least 44x44px.",
+        "All seven sampled pairs meet 4.5:1 contrast."
+      ],
+      "no_if": [
+        "Any horizontal overflow, any visible mobile control under 44px in either dimension, or any sampled pair below 4.5:1."
+      ],
+      "measurement": "scrollWidth vs innerWidth; getBoundingClientRect of visible controls; alpha-composited effective background and WCAG relative luminance for samples (hero-lede, hero-eyebrow, primary-cta, featured-plan-note, starter-plan-note, footer-fine, story-quote).",
+      "threshold": "overflow=0 at both widths; min control >=44x44; min contrast >=4.5:1.",
+      "automated_check": "evaluator.mjs rule Q2; hooks listed in rubric/checks/hooks.md.",
+      "evidence": "Q2 metrics in reference-score.json; mobile screenshots and full-page capture."
+    },
+    {
+      "id": "Q3",
+      "category": "quantitative",
+      "title": "Clean runtime with no external requests",
+      "subject": "Desktop and mobile journeys covering navigation, pricing, FAQ, menu and dialog.",
+      "action": "Collect pageerror, console error, requestfailed and non-test-origin request events; assert the rendered app has content.",
+      "yes_if": [
+        "At both viewports the page is ready, has a rendered app with visible body text of at least 1000 characters.",
+        "At both viewports: uncaught page errors=0, console errors=0, failed requests=0, non-test-origin requests=0.",
+        "Local HTML/CSS/JS/SVG asset requests succeed and no runtime API call is needed."
+      ],
+      "no_if": [
+        "Any error/failure/external request is observed at either viewport, or the app renders no substantive content."
+      ],
+      "measurement": "Playwright page events and request interception at an isolated test origin; counters recorded across a scripted journey.",
+      "threshold": "All six error/request counters exactly 0; body text >1000 characters at both viewports.",
+      "automated_check": "evaluator.mjs rule Q3; hooks/browser journey defined in the evaluator.",
+      "evidence": "Q3 metrics in reference-score.json."
+    }
+  ],
+  "verification": {
+    "reference": {
+      "passed": 12,
+      "total": 12,
+      "report": "rubric/evidence/reference-score.json"
+    },
+    "mutants": {
+      "count": 4,
+      "summary": "rubric/evidence/mutant-scores.json",
+      "design": "Each mutant is built from the reference source with one focused defect; the evaluator must fail exactly the expected rules."
+    },
+    "evidence_log": "docs/evidence/ac-states.log"
+  },
+  "notes": [
+    "RULE TEXT v1.1: revised after an independent design review. Conditions use computed values and accessible role states, not CSS variable names or reference-only DOM ids. The bundled evaluator remains the reference-conformance harness and uses the hook map in rubric/checks/hooks.md; for a different implementation map equivalent accessible elements to the same conditions."
+  ]
+}

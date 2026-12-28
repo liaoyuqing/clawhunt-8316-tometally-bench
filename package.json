@@ -1,0 +1,19 @@
+{
+  "name": "tometally-bench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "TomeTally Visual Coding SaaS landing-page benchmark packet with reference site, binary rubric, mutants and provenance.",
+  "scripts": {
+    "test:e2e": "node rubric/checks/evaluator.mjs --dist reference/tometally-site/dist --out rubric/evidence/reference-score.json --screenshots rubric/evidence/screenshots",
+    "test:packet": "python rubric/checks/check_packet.py --root .",
+    "test:mutants": "node rubric/checks/run_mutants.mjs",
+    "test:all": "npm run test:packet && npm run test:e2e && npm run test:mutants && npm run check:licenses",
+    "check:licenses": "python scripts/check_licenses.py",
+    "smoke:preview": "node scripts/preview_smoke.mjs",
+    "render:board": "node scripts/render_board.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

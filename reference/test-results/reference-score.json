@@ -1,0 +1,1001 @@
+{
+  "schema": "tometally-bench-score-v1",
+  "label": "tometally-site",
+  "generated_at": "2026-12-28T09:57:47.633Z",
+  "site": "Built dist served to Chromium through local request interception; no external network.",
+  "browser": "Chromium via Playwright, channel=msedge",
+  "browser_version": "158.0.4370.61",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "rule_count": 12,
+  "rules": [
+    {
+      "id": "V1",
+      "category": "visual",
+      "title": "Desktop hero composition",
+      "condition": "At 1440x900 with the page at the top: headline, both calls to action and the complete product panel are visible inside the first viewport; the panel is at least 360x360 and both controls are at least 44px high.",
+      "yes": true,
+      "observed": "title=yes, primary=yes, secondary=yes, panel=yes, scrollY=0",
+      "metrics": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "scrollY": 0,
+        "title": "Every book,accounted for.",
+        "titleRect": {
+          "x": 156,
+          "y": 212.984375,
+          "width": 588.71875,
+          "height": 171.0625,
+          "top": 212.984375,
+          "right": 744.71875,
+          "bottom": 384.046875,
+          "left": 156
+        },
+        "titleFontSize": 95.04,
+        "primaryText": "Book a walkthrough→",
+        "primaryRect": {
+          "x": 156,
+          "y": 522.59375,
+          "width": 201.328125,
+          "height": 52,
+          "top": 522.59375,
+          "right": 357.328125,
+          "bottom": 574.59375,
+          "left": 156
+        },
+        "secondaryText": "Explore the desk↓",
+        "secondaryRect": {
+          "x": 369.328125,
+          "y": 522.59375,
+          "width": 171.875,
+          "height": 52,
+          "top": 522.59375,
+          "right": 541.203125,
+          "bottom": 574.59375,
+          "left": 369.328125
+        },
+        "panelRect": {
+          "x": 802.3125,
+          "y": 118.796875,
+          "width": 481.6875,
+          "height": 539.90625,
+          "top": 118.796875,
+          "right": 1284,
+          "bottom": 658.703125,
+          "left": 802.3125
+        }
+      },
+      "evidence": [
+        "reference/test-results/screenshots/desktop-1440-hero.png",
+        "reference/test-results/screenshots/desktop-1440-full.png"
+      ]
+    },
+    {
+      "id": "V2",
+      "category": "visual",
+      "title": "Consistent and original art direction",
+      "condition": "Computed design tokens match the supplied palette; the headline uses a serif family at 56px or more on desktop, body copy uses a sans-serif family at 15-20px, and the visible original bookcase SVG contains at least nine vector spines and is at least 300x300.",
+      "yes": true,
+      "observed": "palette=match, type=match, art=456x488/33 spines",
+      "metrics": {
+        "vars": {
+          "paper": "#f3ebdd",
+          "ink": "#16352b",
+          "vermilion": "#b83a2b",
+          "mustard": "#e6b23b"
+        },
+        "expected": {
+          "paper": "#f3ebdd",
+          "ink": "#16352b",
+          "vermilion": "#b83a2b",
+          "mustard": "#e6b23b"
+        },
+        "h1Font": "\"Iowan Old Style\", \"Palatino Linotype\", \"Book Antiqua\", Palatino, Georgia, serif",
+        "bodyFont": "\"Avenir Next\", \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif",
+        "h1Size": 95.04,
+        "bodySize": 17,
+        "ledeSize": 18,
+        "art": {
+          "exists": true,
+          "visible": true,
+          "width": 455.6875,
+          "height": 488.234375,
+          "spines": 33
+        }
+      },
+      "evidence": [
+        "reference/test-results/screenshots/desktop-1440-features.png"
+      ]
+    },
+    {
+      "id": "V3",
+      "category": "visual",
+      "title": "Mobile single-column reflow",
+      "condition": "At 390x844: no horizontal overflow, the hero uses one grid column, headline and primary CTA are visible and within the viewport, all three feature and plan cards exist and every major section stays inside the viewport.",
+      "yes": true,
+      "observed": "scrollWidth=390/390, heroColumns=1, cards=3+3, h1=350x102",
+      "metrics": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "scrollWidth": 390,
+        "h1": {
+          "x": 20,
+          "y": 138.125,
+          "width": 350,
+          "height": 102.46875,
+          "top": 138.125,
+          "right": 370,
+          "bottom": 240.59375,
+          "left": 20
+        },
+        "h1FontSize": 56.94,
+        "primary": {
+          "x": 20,
+          "y": 381.46875,
+          "width": 350,
+          "height": 52,
+          "top": 381.46875,
+          "right": 370,
+          "bottom": 433.46875,
+          "left": 20
+        },
+        "heroColumns": "350px",
+        "heroColumnCount": 1,
+        "cards": [
+          {
+            "left": 20,
+            "right": 370,
+            "width": 350
+          },
+          {
+            "left": 20,
+            "right": 370,
+            "width": 350
+          },
+          {
+            "left": 20,
+            "right": 370,
+            "width": 350
+          },
+          {
+            "left": 20,
+            "right": 370,
+            "width": 350
+          },
+          {
+            "left": 20,
+            "right": 370,
+            "width": 350
+          },
+          {
+            "left": 20,
+            "right": 370,
+            "width": 350
+          }
+        ],
+        "sections": [
+          {
+            "sel": "[data-testid=\"hero\"]",
+            "exists": true,
+            "left": 0,
+            "right": 390,
+            "width": 390
+          },
+          {
+            "sel": "[data-testid=\"hero-panel\"]",
+            "exists": true,
+            "left": 20,
+            "right": 370,
+            "width": 350
+          },
+          {
+            "sel": "[data-testid=\"features\"]",
+            "exists": true,
+            "left": 0,
+            "right": 390,
+            "width": 390
+          },
+          {
+            "sel": "[data-testid=\"testimonials\"]",
+            "exists": true,
+            "left": 0,
+            "right": 390,
+            "width": 390
+          },
+          {
+            "sel": "[data-testid=\"pricing\"]",
+            "exists": true,
+            "left": 0,
+            "right": 390,
+            "width": 390
+          },
+          {
+            "sel": "[data-testid=\"faq\"]",
+            "exists": true,
+            "left": 0,
+            "right": 390,
+            "width": 390
+          },
+          {
+            "sel": "[data-testid=\"closing-cta\"]",
+            "exists": true,
+            "left": 20,
+            "right": 370,
+            "width": 350
+          },
+          {
+            "sel": "[data-testid=\"site-footer\"]",
+            "exists": true,
+            "left": 0,
+            "right": 390,
+            "width": 390
+          }
+        ],
+        "featureCards": 3,
+        "planCards": 3
+      },
+      "evidence": [
+        "reference/test-results/screenshots/mobile-390-hero.png",
+        "reference/test-results/screenshots/mobile-390-full.png",
+        "reference/test-results/screenshots/mobile-390-pricing.png"
+      ]
+    },
+    {
+      "id": "V4",
+      "category": "visual",
+      "title": "Clear menu and modal open states",
+      "condition": "At 390x844 the open menu has an opaque paper surface, at least three links and 44px-high rows; the booking dialog has a scrim with alpha at least 0.5, fits the viewport, moves focus inside, shows the walkthrough heading and has a 44px close control.",
+      "yes": true,
+      "observed": "menu=clear/links=3/alpha=1, modal=clear/scrim=0.76/focus=true/close=44x44",
+      "metrics": {
+        "menu": {
+          "visible": true,
+          "rect": {
+            "left": 0,
+            "right": 390,
+            "top": 68,
+            "bottom": 374.265625,
+            "width": 390,
+            "height": 306.265625
+          },
+          "background": "rgb(243, 235, 221)",
+          "backgroundAlpha": 1,
+          "expanded": "true",
+          "linkCount": 3,
+          "minLinkHeight": 56
+        },
+        "modal": {
+          "dialogVisible": true,
+          "rect": {
+            "left": 12,
+            "right": 378,
+            "top": 128.9375,
+            "bottom": 715.0625,
+            "width": 366,
+            "height": 586.125
+          },
+          "scrimVisible": true,
+          "scrimBackground": "rgba(14, 32, 26, 0.76)",
+          "scrimAlpha": 0.76,
+          "heading": "Book a walkthrough.",
+          "focusInside": true,
+          "closeSize": {
+            "width": 44,
+            "height": 44
+          }
+        }
+      },
+      "evidence": [
+        "reference/test-results/screenshots/mobile-390-menu-open.png",
+        "reference/test-results/screenshots/mobile-390-booking.png"
+      ]
+    },
+    {
+      "id": "F1",
+      "category": "functional",
+      "title": "In-page navigation and mobile menu escape",
+      "condition": "A desktop nav click moves to the pricing section; under 860px the menu opens, Escape closes it and returns focus to the toggle, and choosing a menu link closes the menu while navigating to its section.",
+      "yes": true,
+      "observed": "desktop=navigated, mobile-open=true, escape=false/focus=true, mobile-link=navigated",
+      "metrics": {
+        "desktopNav": {
+          "hash": "#pricing",
+          "targetTop": 94.21875,
+          "targetVisible": true
+        },
+        "opened": {
+          "expanded": "true",
+          "visible": true
+        },
+        "closed": {
+          "expanded": "false",
+          "visible": false,
+          "focusOnToggle": true
+        },
+        "mobileNav": {
+          "hash": "#pricing",
+          "targetTop": 78.484375,
+          "menuVisible": false,
+          "expanded": "false"
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "F2",
+      "category": "functional",
+      "title": "Billing-period toggle",
+      "condition": "Monthly is the initial pressed state. Choosing Annual changes all three plan prices and their billing notes, flips aria-pressed, and choosing Monthly restores the original prices and states.",
+      "yes": true,
+      "observed": "monthly=ok, annual=ok, restored=ok, pressed=ok",
+      "metrics": {
+        "monthly": {
+          "monthlyPressed": "true",
+          "annualPressed": "false",
+          "plans": {
+            "starter": {
+              "price": "$19",
+              "note": "Billed month to month",
+              "name": "Starter",
+              "cardText": "Starter01For one room and a good ledger.$19/ monthBilled month to month✳Up to 750 titles✳One register✳Stock and pre-order desk✳Email supportChoose Starter"
+            },
+            "studio": {
+              "price": "$47",
+              "note": "Billed month to month",
+              "name": "Studio",
+              "cardText": "Most booksellers start hereStudio02For a busy shop with a standing-order list.$47/ monthBilled month to month✳Everything in Starter✳Unlimited titles✳Two registers✳Standing-order subscriptions✳Events and waitlistsChoose Studio"
+            },
+            "shopfront": {
+              "price": "$103",
+              "note": "Billed month to month",
+              "name": "Shopfront",
+              "cardText": "Shopfront03For two doors and a back room in each.$103/ monthBilled month to month✳Everything in Studio✳Up to ten doors✳Shared purchasing✳Permissions and audit trail✳Priority onboardingChoose Shopfront"
+            }
+          }
+        },
+        "annual": {
+          "monthlyPressed": "false",
+          "annualPressed": "true",
+          "plans": {
+            "starter": {
+              "price": "$15",
+              "note": "Billed $180 yearly",
+              "name": "Starter",
+              "cardText": "Starter01For one room and a good ledger.$15/ monthBilled $180 yearly✳Up to 750 titles✳One register✳Stock and pre-order desk✳Email supportChoose Starter"
+            },
+            "studio": {
+              "price": "$39",
+              "note": "Billed $468 yearly",
+              "name": "Studio",
+              "cardText": "Most booksellers start hereStudio02For a busy shop with a standing-order list.$39/ monthBilled $468 yearly✳Everything in Starter✳Unlimited titles✳Two registers✳Standing-order subscriptions✳Events and waitlistsChoose Studio"
+            },
+            "shopfront": {
+              "price": "$86",
+              "note": "Billed $1,032 yearly",
+              "name": "Shopfront",
+              "cardText": "Shopfront03For two doors and a back room in each.$86/ monthBilled $1,032 yearly✳Everything in Studio✳Up to ten doors✳Shared purchasing✳Permissions and audit trail✳Priority onboardingChoose Shopfront"
+            }
+          }
+        },
+        "backMonthly": {
+          "monthlyPressed": "true",
+          "annualPressed": "false",
+          "plans": {
+            "starter": {
+              "price": "$19",
+              "note": "Billed month to month",
+              "name": "Starter",
+              "cardText": "Starter01For one room and a good ledger.$19/ monthBilled month to month✳Up to 750 titles✳One register✳Stock and pre-order desk✳Email supportChoose Starter"
+            },
+            "studio": {
+              "price": "$47",
+              "note": "Billed month to month",
+              "name": "Studio",
+              "cardText": "Most booksellers start hereStudio02For a busy shop with a standing-order list.$47/ monthBilled month to month✳Everything in Starter✳Unlimited titles✳Two registers✳Standing-order subscriptions✳Events and waitlistsChoose Studio"
+            },
+            "shopfront": {
+              "price": "$103",
+              "note": "Billed month to month",
+              "name": "Shopfront",
+              "cardText": "Shopfront03For two doors and a back room in each.$103/ monthBilled month to month✳Everything in Studio✳Up to ten doors✳Shared purchasing✳Permissions and audit trail✳Priority onboardingChoose Shopfront"
+            }
+          }
+        },
+        "expected": [
+          {
+            "id": "starter",
+            "monthly": "$19",
+            "annual": "$15",
+            "total": "$180"
+          },
+          {
+            "id": "studio",
+            "monthly": "$47",
+            "annual": "$39",
+            "total": "$468"
+          },
+          {
+            "id": "shopfront",
+            "monthly": "$103",
+            "annual": "$86",
+            "total": "$1,032"
+          }
+        ]
+      },
+      "evidence": [
+        "reference/test-results/screenshots/desktop-1440-pricing-monthly.png",
+        "reference/test-results/screenshots/desktop-1440-pricing-annual.png"
+      ]
+    },
+    {
+      "id": "F3",
+      "category": "functional",
+      "title": "Booking validation keeps the form open",
+      "condition": "Submitting an invalid email keeps the dialog and form open, shows an associated inline email error containing “valid email”, marks the field aria-invalid and moves focus to it; no success state appears.",
+      "yes": true,
+      "observed": "dialog=true, form=true, success=false, invalid=true, error=Enter a valid email, like rowan@shop.example., focus=true",
+      "metrics": {
+        "dialogVisible": true,
+        "formVisible": true,
+        "successVisible": false,
+        "emailInvalid": "true",
+        "errorText": "Enter a valid email, like rowan@shop.example.",
+        "errorVisible": true,
+        "focusOnEmail": true,
+        "nameValue": "Rowan Vale",
+        "emailValue": "rowan@example"
+      },
+      "evidence": [
+        "reference/test-results/screenshots/desktop-1440-booking-invalid.png"
+      ]
+    },
+    {
+      "id": "F4",
+      "category": "functional",
+      "title": "Valid booking reaches an in-dialog success state",
+      "condition": "A valid submission replaces the form with a visible success state inside the still-open modal, echoes the sender name, email and bookshop, makes no external or failed network request, and closing returns focus to the opener.",
+      "yes": true,
+      "observed": "success=true, dialog=true, form=false, external=0, failed=0, closeFocus=true",
+      "metrics": {
+        "success": {
+          "successVisible": true,
+          "successText": "✓Request receivedYou're on the list, Rowan.We'll write to rowan@paperthread.example about a 20-minute walkthrough for Paper & Thread Books.Doors2Next stepA dispatch from the deskThis is a front-end demonstration. Nothing was sent, stored or scheduled.Back to the shop",
+          "dialogVisible": true,
+          "formVisible": false,
+          "ariaModal": "true",
+          "closeButton": true
+        },
+        "externalAfterSubmit": 0,
+        "failedAfterSubmit": 0,
+        "afterClose": {
+          "dialogVisible": false,
+          "focusOnOpener": true
+        }
+      },
+      "evidence": [
+        "reference/test-results/screenshots/desktop-1440-booking-success.png"
+      ]
+    },
+    {
+      "id": "F5",
+      "category": "functional",
+      "title": "Keyboard-operable FAQ",
+      "condition": "Each answer starts closed; Enter and Space toggle the aria-expanded state and matching panel while focus stays on the controlling button, and aria-controls matches the panel id.",
+      "yes": true,
+      "observed": "question0 Enter=true/focus=true, Space=false/focus=true, question1 Space=true/focus=true, Enter=false/focus=true",
+      "metrics": {
+        "initial": {
+          "expanded": "false",
+          "panelHidden": true,
+          "panelRole": "region",
+          "controls": "faq-panel-0"
+        },
+        "firstOpen": {
+          "expanded": "true",
+          "panelVisible": true,
+          "focusStays": true,
+          "controlsMatch": true
+        },
+        "firstClosed": {
+          "expanded": "false",
+          "panelHidden": true,
+          "focusStays": true
+        },
+        "secondOpen": {
+          "expanded": "true",
+          "panelVisible": true,
+          "focusStays": true,
+          "controlsMatch": true
+        },
+        "secondClosed": {
+          "expanded": "false",
+          "panelHidden": true,
+          "focusStays": true
+        }
+      },
+      "evidence": [
+        "reference/test-results/screenshots/desktop-1440-faq-open.png"
+      ]
+    },
+    {
+      "id": "Q1",
+      "category": "quantitative",
+      "title": "Price values and annual arithmetic",
+      "condition": "All displayed plan prices equal the supplied pricing data in both states, and every annual plan total equals its annual monthly-equivalent multiplied by twelve and is shown in the card.",
+      "yes": true,
+      "observed": "monthly=$19/$47/$103, annual=$15/$39/$86, totals=$180/$468/$1,032, input_consistent=true",
+      "metrics": {
+        "expected": [
+          {
+            "id": "starter",
+            "monthly": "$19",
+            "annual": "$15",
+            "total": "$180"
+          },
+          {
+            "id": "studio",
+            "monthly": "$47",
+            "annual": "$39",
+            "total": "$468"
+          },
+          {
+            "id": "shopfront",
+            "monthly": "$103",
+            "annual": "$86",
+            "total": "$1,032"
+          }
+        ],
+        "monthly": {
+          "starter": {
+            "price": "$19",
+            "note": "Billed month to month",
+            "name": "Starter",
+            "cardText": "Starter01For one room and a good ledger.$19/ monthBilled month to month✳Up to 750 titles✳One register✳Stock and pre-order desk✳Email supportChoose Starter"
+          },
+          "studio": {
+            "price": "$47",
+            "note": "Billed month to month",
+            "name": "Studio",
+            "cardText": "Most booksellers start hereStudio02For a busy shop with a standing-order list.$47/ monthBilled month to month✳Everything in Starter✳Unlimited titles✳Two registers✳Standing-order subscriptions✳Events and waitlistsChoose Studio"
+          },
+          "shopfront": {
+            "price": "$103",
+            "note": "Billed month to month",
+            "name": "Shopfront",
+            "cardText": "Shopfront03For two doors and a back room in each.$103/ monthBilled month to month✳Everything in Studio✳Up to ten doors✳Shared purchasing✳Permissions and audit trail✳Priority onboardingChoose Shopfront"
+          }
+        },
+        "annual": {
+          "starter": {
+            "price": "$15",
+            "note": "Billed $180 yearly",
+            "name": "Starter",
+            "cardText": "Starter01For one room and a good ledger.$15/ monthBilled $180 yearly✳Up to 750 titles✳One register✳Stock and pre-order desk✳Email supportChoose Starter"
+          },
+          "studio": {
+            "price": "$39",
+            "note": "Billed $468 yearly",
+            "name": "Studio",
+            "cardText": "Most booksellers start hereStudio02For a busy shop with a standing-order list.$39/ monthBilled $468 yearly✳Everything in Starter✳Unlimited titles✳Two registers✳Standing-order subscriptions✳Events and waitlistsChoose Studio"
+          },
+          "shopfront": {
+            "price": "$86",
+            "note": "Billed $1,032 yearly",
+            "name": "Shopfront",
+            "cardText": "Shopfront03For two doors and a back room in each.$86/ monthBilled $1,032 yearly✳Everything in Studio✳Up to ten doors✳Shared purchasing✳Permissions and audit trail✳Priority onboardingChoose Shopfront"
+          }
+        },
+        "inputSelfConsistent": true,
+        "summary": "starter: $19/$15/$180; studio: $47/$39/$468; shopfront: $103/$86/$1,032"
+      },
+      "evidence": [
+        "reference/test-results/screenshots/desktop-1440-pricing-monthly.png",
+        "reference/test-results/screenshots/desktop-1440-pricing-annual.png"
+      ]
+    },
+    {
+      "id": "Q2",
+      "category": "quantitative",
+      "title": "Overflow, touch targets and text contrast",
+      "condition": "At 1440x900 and 390x844 the document scrollWidth does not exceed the viewport; every visible link, button and form control on mobile (menu closed, menu open and dialog open) is at least 44x44px; seven sampled text/background pairs meet 4.5:1 contrast at both viewports.",
+      "yes": true,
+      "observed": "overflow=1440/1440 & 390/390, controls=20+24+26, min=44x44, below44=0, minContrast=5.34",
+      "metrics": {
+        "desktopOverflow": {
+          "scrollWidth": 1440,
+          "innerWidth": 1440
+        },
+        "mobileOverflow": {
+          "scrollWidth": 390,
+          "innerWidth": 390
+        },
+        "controls": {
+          "closed": {
+            "count": 20,
+            "minWidth": 46,
+            "minHeight": 44,
+            "below44": []
+          },
+          "menu": {
+            "count": 24,
+            "minWidth": 46,
+            "minHeight": 44,
+            "below44": []
+          },
+          "modal": {
+            "count": 26,
+            "minWidth": 44,
+            "minHeight": 44,
+            "below44": []
+          }
+        },
+        "below44": [],
+        "contrast": [
+          {
+            "viewport": "desktop",
+            "name": "hero-lede",
+            "ratio": 5.841905242044903,
+            "error": null
+          },
+          {
+            "viewport": "desktop",
+            "name": "hero-eyebrow",
+            "ratio": 6.840476671407055,
+            "error": null
+          },
+          {
+            "viewport": "desktop",
+            "name": "primary-cta",
+            "ratio": 5.339810783439129,
+            "error": null
+          },
+          {
+            "viewport": "desktop",
+            "name": "featured-plan-note",
+            "ratio": 6.60004431609277,
+            "error": null
+          },
+          {
+            "viewport": "desktop",
+            "name": "starter-plan-note",
+            "ratio": 6.468436575721724,
+            "error": null
+          },
+          {
+            "viewport": "desktop",
+            "name": "footer-fine",
+            "ratio": 5.841905242044903,
+            "error": null
+          },
+          {
+            "viewport": "desktop",
+            "name": "story-quote",
+            "ratio": 10.017039691797775,
+            "error": null
+          },
+          {
+            "viewport": "mobile",
+            "name": "hero-lede",
+            "ratio": 5.841905242044903,
+            "error": null
+          },
+          {
+            "viewport": "mobile",
+            "name": "hero-eyebrow",
+            "ratio": 6.840476671407055,
+            "error": null
+          },
+          {
+            "viewport": "mobile",
+            "name": "primary-cta",
+            "ratio": 5.339810783439129,
+            "error": null
+          },
+          {
+            "viewport": "mobile",
+            "name": "featured-plan-note",
+            "ratio": 6.60004431609277,
+            "error": null
+          },
+          {
+            "viewport": "mobile",
+            "name": "starter-plan-note",
+            "ratio": 6.468436575721724,
+            "error": null
+          },
+          {
+            "viewport": "mobile",
+            "name": "footer-fine",
+            "ratio": 5.841905242044903,
+            "error": null
+          },
+          {
+            "viewport": "mobile",
+            "name": "story-quote",
+            "ratio": 10.017039691797775,
+            "error": null
+          }
+        ],
+        "desktopContrast": {
+          "hero-lede": {
+            "ratio": 5.841905242044903,
+            "foreground": "rgb(76, 94, 84)",
+            "background": {
+              "r": 243,
+              "g": 235,
+              "b": 221,
+              "a": 1
+            }
+          },
+          "hero-eyebrow": {
+            "ratio": 6.840476671407055,
+            "foreground": "rgb(22, 53, 43)",
+            "background": {
+              "r": 230,
+              "g": 178,
+              "b": 59,
+              "a": 1
+            }
+          },
+          "primary-cta": {
+            "ratio": 5.339810783439129,
+            "foreground": "rgb(251, 247, 238)",
+            "background": {
+              "r": 184,
+              "g": 58,
+              "b": 43,
+              "a": 1
+            }
+          },
+          "featured-plan-note": {
+            "ratio": 6.60004431609277,
+            "foreground": "rgba(243, 235, 221, 0.72)",
+            "background": {
+              "r": 22,
+              "g": 53,
+              "b": 43,
+              "a": 1
+            }
+          },
+          "starter-plan-note": {
+            "ratio": 6.468436575721724,
+            "foreground": "rgb(76, 94, 84)",
+            "background": {
+              "r": 251,
+              "g": 247,
+              "b": 238,
+              "a": 1
+            }
+          },
+          "footer-fine": {
+            "ratio": 5.841905242044903,
+            "foreground": "rgb(76, 94, 84)",
+            "background": {
+              "r": 243,
+              "g": 235,
+              "b": 221,
+              "a": 1
+            }
+          },
+          "story-quote": {
+            "ratio": 10.017039691797775,
+            "foreground": "rgb(243, 235, 221)",
+            "background": {
+              "r": 31.503,
+              "g": 60.82599999999999,
+              "b": 50.653999999999996,
+              "a": 1
+            }
+          }
+        },
+        "mobileContrast": {
+          "hero-lede": {
+            "ratio": 5.841905242044903,
+            "foreground": "rgb(76, 94, 84)",
+            "background": {
+              "r": 243,
+              "g": 235,
+              "b": 221,
+              "a": 1
+            }
+          },
+          "hero-eyebrow": {
+            "ratio": 6.840476671407055,
+            "foreground": "rgb(22, 53, 43)",
+            "background": {
+              "r": 230,
+              "g": 178,
+              "b": 59,
+              "a": 1
+            }
+          },
+          "primary-cta": {
+            "ratio": 5.339810783439129,
+            "foreground": "rgb(251, 247, 238)",
+            "background": {
+              "r": 184,
+              "g": 58,
+              "b": 43,
+              "a": 1
+            }
+          },
+          "featured-plan-note": {
+            "ratio": 6.60004431609277,
+            "foreground": "rgba(243, 235, 221, 0.72)",
+            "background": {
+              "r": 22,
+              "g": 53,
+              "b": 43,
+              "a": 1
+            }
+          },
+          "starter-plan-note": {
+            "ratio": 6.468436575721724,
+            "foreground": "rgb(76, 94, 84)",
+            "background": {
+              "r": 251,
+              "g": 247,
+              "b": 238,
+              "a": 1
+            }
+          },
+          "footer-fine": {
+            "ratio": 5.841905242044903,
+            "foreground": "rgb(76, 94, 84)",
+            "background": {
+              "r": 243,
+              "g": 235,
+              "b": 221,
+              "a": 1
+            }
+          },
+          "story-quote": {
+            "ratio": 10.017039691797775,
+            "foreground": "rgb(243, 235, 221)",
+            "background": {
+              "r": 31.503,
+              "g": 60.82599999999999,
+              "b": 50.653999999999996,
+              "a": 1
+            }
+          }
+        }
+      },
+      "evidence": []
+    },
+    {
+      "id": "Q3",
+      "category": "quantitative",
+      "title": "Clean runtime with no external requests",
+      "condition": "After a desktop and mobile journey covering navigation, pricing, FAQ, menu and dialog: the app is rendered, uncaught errors, console errors, failed requests and non-test-origin requests are all zero at both viewports.",
+      "yes": true,
+      "observed": "desktop=5 local/0 external/0 failed/0 console/0 page, mobile=4 local/0 external/0 failed/0 console/0 page",
+      "metrics": {
+        "desktopState": {
+          "readyState": "complete",
+          "rootChildren": 1,
+          "bodyTextLength": 4702
+        },
+        "mobileState": {
+          "readyState": "complete",
+          "rootChildren": 1,
+          "bodyTextLength": 4429
+        },
+        "desktop": {
+          "totalRequests": 5,
+          "localRequests": 5,
+          "externalRequests": 0,
+          "externalUrls": [],
+          "failedRequests": 0,
+          "failed": [],
+          "consoleErrors": 0,
+          "consoleErrorTexts": [],
+          "pageErrors": 0,
+          "pageErrorTexts": []
+        },
+        "mobile": {
+          "totalRequests": 4,
+          "localRequests": 4,
+          "externalRequests": 0,
+          "externalUrls": [],
+          "failedRequests": 0,
+          "failed": [],
+          "consoleErrors": 0,
+          "consoleErrorTexts": [],
+          "pageErrors": 0,
+          "pageErrorTexts": []
+        }
+      },
+      "evidence": []
+    }
+  ],
+  "missing_rules": [],
+  "screenshots": [
+    {
+      "name": "desktop-1440-hero.png",
+      "description": "1440x900 first screen: headline, both calls to action and the complete product panel.",
+      "file": "reference/test-results/screenshots/desktop-1440-hero.png"
+    },
+    {
+      "name": "desktop-1440-full.png",
+      "description": "1440-wide full-page capture of the complete marketing page.",
+      "file": "reference/test-results/screenshots/desktop-1440-full.png"
+    },
+    {
+      "name": "desktop-1440-features.png",
+      "description": "1440x900 view centred on the three desk feature cards.",
+      "file": "reference/test-results/screenshots/desktop-1440-features.png"
+    },
+    {
+      "name": "desktop-1440-pricing-monthly.png",
+      "description": "1440x900 pricing section in its initial monthly state.",
+      "file": "reference/test-results/screenshots/desktop-1440-pricing-monthly.png"
+    },
+    {
+      "name": "desktop-1440-pricing-annual.png",
+      "description": "1440x900 pricing section after switching to annual billing.",
+      "file": "reference/test-results/screenshots/desktop-1440-pricing-annual.png"
+    },
+    {
+      "name": "desktop-1440-faq-open.png",
+      "description": "1440x900 FAQ with the first answer opened by keyboard.",
+      "file": "reference/test-results/screenshots/desktop-1440-faq-open.png"
+    },
+    {
+      "name": "desktop-1440-booking-invalid.png",
+      "description": "1440x900 booking dialog after submitting an invalid email; inline error and focus visible.",
+      "file": "reference/test-results/screenshots/desktop-1440-booking-invalid.png"
+    },
+    {
+      "name": "desktop-1440-booking-success.png",
+      "description": "1440x900 booking dialog in its in-dialog success state.",
+      "file": "reference/test-results/screenshots/desktop-1440-booking-success.png"
+    },
+    {
+      "name": "mobile-390-hero.png",
+      "description": "390x844 first screen: single-column headline, stacked calls to action and start of the illustration.",
+      "file": "reference/test-results/screenshots/mobile-390-hero.png"
+    },
+    {
+      "name": "mobile-390-full.png",
+      "description": "390-wide full-page capture of the complete reflowed page.",
+      "file": "reference/test-results/screenshots/mobile-390-full.png"
+    },
+    {
+      "name": "mobile-390-pricing.png",
+      "description": "390x844 pricing section: billing toggle and stacked plan cards.",
+      "file": "reference/test-results/screenshots/mobile-390-pricing.png"
+    },
+    {
+      "name": "mobile-390-menu-open.png",
+      "description": "390x844 navigation menu opened from the round menu button.",
+      "file": "reference/test-results/screenshots/mobile-390-menu-open.png"
+    },
+    {
+      "name": "mobile-390-booking.png",
+      "description": "390x844 booking dialog with scrim and all fields visible in the viewport.",
+      "file": "reference/test-results/screenshots/mobile-390-booking.png"
+    }
+  ],
+  "summary": {
+    "passed": 12,
+    "total": 12,
+    "failed": 0,
+    "verdict": "pass",
+    "visual_passed": 4,
+    "functional_passed": 5,
+    "quantitative_passed": 3
+  }
+}

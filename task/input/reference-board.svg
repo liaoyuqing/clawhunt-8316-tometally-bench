@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+  <defs>
+    <pattern id="paper-grain" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="7" r="1" fill="#16352B" opacity="0.10"/>
+      <circle cx="21" cy="22" r="0.8" fill="#16352B" opacity="0.08"/>
+      <circle cx="14" cy="12" r="0.7" fill="#16352B" opacity="0.07"/>
+    </pattern>
+    <clipPath id="panel-clip"><rect x="1340" y="276" width="144" height="188" rx="8"/></clipPath>
+  </defs>
+  <rect width="1600" height="1040" fill="#F3EBDD"/>
+  <rect width="1600" height="1040" fill="url(#paper-grain)"/>
+  <!-- running head -->
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#16352B">
+    <rect x="64" y="60" width="28" height="28" rx="7" fill="#16352B"/>
+    <rect x="70" y="65" width="5" height="18" rx="1" fill="#F3EBDD"/>
+    <rect x="77" y="69" width="4" height="14" rx="1" fill="#F3EBDD" opacity="0.7"/>
+    <path d="M84 66 91 63l7 3v17l-7 3-7-3V66Z" fill="none" stroke="#F3EBDD" stroke-width="1.5"/>
+    <text x="104" y="82" font-family="Palatino Linotype, Georgia, serif" font-size="27" font-weight="600" letter-spacing="-0.3">TomeTally</text>
+    <text x="800" y="79" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="2.8">VISUAL DIRECTION / 01</text>
+    <text x="1536" y="79" text-anchor="end" font-size="11" font-weight="600" letter-spacing="1.7">SYNTHETIC BRIEF · SAAS LANDING PAGE · MEDIUM</text>
+  </g>
+  <path d="M64 104h1472" stroke="#16352B" stroke-width="1.2" opacity="0.3"/>
+  <!-- left: idea -->
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#16352B">
+    <path d="M64 145h28" stroke="#B83A2B" stroke-width="2"/>
+    <text x="104" y="150" font-size="11" font-weight="700" letter-spacing="2.2" fill="#B83A2B">THE ONE-LINE IDEA</text>
+    <text x="64" y="270" font-family="Palatino Linotype, Georgia, serif" font-size="106" font-weight="500" letter-spacing="-4">Every book,</text>
+    <text x="64" y="374" font-family="Palatino Linotype, Georgia, serif" font-size="106" font-weight="500" letter-spacing="-4"><tspan font-style="italic" fill="#B83A2B">accounted</tspan> for.</text>
+    <text x="66" y="422" font-size="18" fill="#4C5E54">A calm operating system for independent bookshops: stock, standing orders and events,</text>
+    <text x="66" y="451" font-size="18" fill="#4C5E54">written like a good shop — warm, exact, never loud.</text>
+  </g>
+  <!-- palette -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <text x="64" y="520" font-size="11" font-weight="700" letter-spacing="2.0" fill="#16352B">PALETTE / 70% PAPER · 20% INK · 10% HEAT</text>
+    <g transform="translate(64 540)">
+      <rect width="160" height="92" rx="10" fill="#F3EBDD" stroke="#16352B" stroke-opacity="0.35"/>
+      <rect x="176" width="160" height="92" rx="10" fill="#16352B"/>
+      <rect x="352" width="160" height="92" rx="10" fill="#B83A2B"/>
+      <rect x="528" width="160" height="92" rx="10" fill="#E6B23B"/>
+      <rect x="704" width="160" height="92" rx="10" fill="#D3C5AE"/>
+    </g>
+    <g font-size="11" fill="#16352B">
+      <text x="64" y="658" font-weight="700">PAPER</text><text x="64" y="676" fill="#4C5E54">#F3EBDD</text>
+      <text x="240" y="658" font-weight="700">INK</text><text x="240" y="676" fill="#4C5E54">#16352B</text>
+      <text x="416" y="658" font-weight="700">VERMILION</text><text x="416" y="676" fill="#4C5E54">#B83A2B</text>
+      <text x="592" y="658" font-weight="700">MUSTARD</text><text x="592" y="676" fill="#4C5E54">#E6B23B</text>
+      <text x="768" y="658" font-weight="700">RULE</text><text x="768" y="676" fill="#4C5E54">#D3C5AE</text>
+    </g>
+  </g>
+  <!-- typography -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <path d="M64 712h896" stroke="#16352B" stroke-width="1" opacity="0.25"/>
+    <text x="64" y="748" font-size="11" font-weight="700" letter-spacing="2.0" fill="#16352B">TYPE / SYSTEM STACKS ONLY, NO WEB-FONT REQUESTS</text>
+    <text x="64" y="820" font-family="Palatino Linotype, Georgia, serif" font-size="58" fill="#16352B">Aa</text>
+    <text x="158" y="784" font-size="12" font-weight="700" fill="#16352B">DISPLAY</text>
+    <text x="158" y="807" font-size="14" fill="#4C5E54">Iowan Old Style · Palatino · Georgia</text>
+    <text x="158" y="829" font-size="14" fill="#4C5E54">96px / 0.9 · weight 500 · tight tracking</text>
+    <text x="502" y="820" font-family="Segoe UI, Arial, sans-serif" font-size="56" fill="#16352B">Aa</text>
+    <text x="592" y="784" font-size="12" font-weight="700" fill="#16352B">BODY</text>
+    <text x="592" y="807" font-size="14" fill="#4C5E54">Avenir Next · Segoe UI · Arial</text>
+    <text x="592" y="829" font-size="14" fill="#4C5E54">17px / 1.65 · quiet contrast to the display</text>
+  </g>
+  <!-- principles -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <path d="M64 862h896" stroke="#16352B" stroke-width="1" opacity="0.25"/>
+    <text x="64" y="900" font-size="11" font-weight="700" letter-spacing="2.0" fill="#16352B">THREE RULES FOR THE BUILD</text>
+    <text x="64" y="934" font-size="15" fill="#16352B"><tspan fill="#B83A2B" font-weight="700">01</tspan>  Paper first. Large serif gesture, one accent, tiny ledger details.</text>
+    <text x="64" y="964" font-size="15" fill="#16352B"><tspan fill="#B83A2B" font-weight="700">02</tspan>  Never generic SaaS: no neon gradients, stock photos or urgency badges.</text>
+    <text x="64" y="994" font-size="15" fill="#16352B"><tspan fill="#B83A2B" font-weight="700">03</tspan>  The interaction is product proof: price toggle, booking form, quiet FAQ.</text>
+  </g>
+  <!-- right: dark composition card -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="1000" y="128" width="536" height="838" rx="26" fill="#16352B"/>
+    <text x="1030" y="172" font-size="11" font-weight="700" letter-spacing="2.2" fill="#E6B23B">COMPOSITION STUDY</text>
+    <text x="1506" y="172" text-anchor="end" font-size="10" letter-spacing="1.5" fill="#F3EBDD" opacity="0.75">1440 × 900</text>
+    <rect x="1030" y="196" width="476" height="432" rx="14" fill="#FBF7EE"/>
+    <!-- miniature page header -->
+    <rect x="1050" y="218" width="7" height="19" rx="1.5" fill="#16352B"/>
+    <rect x="1060" y="221" width="4" height="16" rx="1" fill="#16352B" opacity="0.7"/>
+    <text x="1072" y="234" font-family="Palatino Linotype, Georgia, serif" font-size="16" font-weight="600" fill="#16352B">TomeTally</text>
+    <rect x="1280" y="226" width="28" height="3" rx="1.5" fill="#16352B" opacity="0.55"/>
+    <rect x="1318" y="226" width="30" height="3" rx="1.5" fill="#16352B" opacity="0.55"/>
+    <rect x="1358" y="226" width="34" height="3" rx="1.5" fill="#16352B" opacity="0.55"/>
+    <rect x="1404" y="214" width="76" height="25" rx="12.5" fill="#16352B"/>
+    <rect x="1419" y="224" width="46" height="4" rx="2" fill="#F3EBDD" opacity="0.85"/>
+    <path d="M1050 253h436" stroke="#16352B" stroke-width="0.8" opacity="0.22"/>
+    <!-- miniature hero copy -->
+    <rect x="1050" y="275" width="132" height="17" rx="8.5" fill="#E6B23B"/>
+    <rect x="1062" y="282" width="108" height="3" rx="1.5" fill="#16352B" opacity="0.7"/>
+    <text x="1050" y="346" font-family="Palatino Linotype, Georgia, serif" font-size="45" font-weight="500" letter-spacing="-1.6" fill="#16352B">Every book,</text>
+    <text x="1050" y="390" font-family="Palatino Linotype, Georgia, serif" font-size="45" font-weight="500" letter-spacing="-1.6" fill="#16352B"><tspan font-style="italic" fill="#B83A2B">accounted</tspan> for.</text>
+    <rect x="1050" y="407" width="238" height="4" rx="2" fill="#4C5E54" opacity="0.65"/>
+    <rect x="1050" y="419" width="214" height="4" rx="2" fill="#4C5E54" opacity="0.65"/>
+    <rect x="1050" y="431" width="176" height="4" rx="2" fill="#4C5E54" opacity="0.65"/>
+    <rect x="1050" y="460" width="108" height="31" rx="15.5" fill="#B83A2B"/>
+    <rect x="1066" y="474" width="76" height="4" rx="2" fill="#FBF7EE"/>
+    <rect x="1170" y="460" width="102" height="31" rx="15.5" fill="none" stroke="#16352B" stroke-opacity="0.35"/>
+    <rect x="1186" y="474" width="70" height="4" rx="2" fill="#16352B" opacity="0.7"/>
+    <circle cx="1054" cy="513" r="2.5" fill="#B83A2B"/><rect x="1062" y="511" width="54" height="4" rx="2" fill="#4C5E54" opacity="0.55"/>
+    <circle cx="1128" cy="513" r="2.5" fill="#B83A2B"/><rect x="1136" y="511" width="62" height="4" rx="2" fill="#4C5E54" opacity="0.55"/>
+    <circle cx="1210" cy="513" r="2.5" fill="#B83A2B"/><rect x="1218" y="511" width="48" height="4" rx="2" fill="#4C5E54" opacity="0.55"/>
+    <!-- miniature art panel -->
+    <rect x="1332" y="268" width="160" height="252" rx="16" fill="#16352B"/>
+    <g clip-path="url(#panel-clip)">
+      <rect x="1340" y="276" width="144" height="188" fill="#EADCC3"/>
+      <circle cx="1458" cy="306" r="38" fill="#E6B23B"/>
+      <rect x="1347" y="360" width="16" height="62" rx="2" fill="#16352B"/>
+      <rect x="1365" y="374" width="12" height="48" rx="2" fill="#B83A2B"/>
+      <rect x="1379" y="352" width="20" height="70" rx="2" fill="#FBF7EE" stroke="#16352B" stroke-width="0.8"/>
+      <rect x="1401" y="368" width="14" height="54" rx="2" fill="#E6B23B"/>
+      <rect x="1417" y="356" width="18" height="66" rx="2" fill="#16352B"/>
+      <rect x="1437" y="378" width="13" height="44" rx="2" fill="#FBF7EE" stroke="#16352B" stroke-width="0.8"/>
+      <rect x="1452" y="350" width="22" height="72" rx="2" fill="#B83A2B"/>
+      <rect x="1340" y="422" width="144" height="6" fill="#16352B"/>
+      <rect x="1340" y="430" width="144" height="34" fill="#EADCC3"/>
+      <rect x="1348" y="439" width="56" height="10" rx="2" fill="#E6B23B"/>
+      <rect x="1408" y="439" width="60" height="10" rx="2" fill="#B83A2B"/>
+    </g>
+    <rect x="1322" y="424" width="160" height="84" rx="9" fill="#FBF7EE" stroke="#16352B" stroke-opacity="0.2" transform="rotate(-2 1402 466)"/>
+    <text x="1334" y="442" font-size="6.5" font-weight="700" letter-spacing="0.8" fill="#4C5E54" transform="rotate(-2 1402 466)">TODAY AT THE SHOP</text>
+    <text x="1334" y="465" font-family="Palatino Linotype, Georgia, serif" font-size="16" fill="#16352B" transform="rotate(-2 1402 466)">14 leans, 03 low.</text>
+    <rect x="1334" y="478" width="104" height="2.5" rx="1.2" fill="#B83A2B" opacity="0.8" transform="rotate(-2 1402 466)"/>
+    <!-- wireframe caption -->
+    <text x="1032" y="604" font-size="10.5" fill="#16352B" opacity="0.78">FIRST SCREEN 1440 × 900 — headline, dual CTA and product panel above the fold</text>
+    <!-- motif row -->
+    <path d="M1030 628h476" stroke="#F3EBDD" stroke-opacity="0.2"/>
+    <text x="1030" y="662" font-size="11" font-weight="700" letter-spacing="2.2" fill="#E6B23B">MOTIF / THE STOCKROOM</text>
+    <g transform="translate(1030 690)">
+      <rect x="0" y="10" width="38" height="112" rx="4" fill="#E6B23B"/><rect x="5" y="28" width="28" height="12" rx="1.5" fill="#16352B"/>
+      <rect x="44" y="24" width="26" height="98" rx="4" fill="#FBF7EE" stroke="#16352B" stroke-width="1"/>
+      <rect x="76" y="0" width="44" height="122" rx="4" fill="#B83A2B"/><rect x="81" y="18" width="34" height="12" rx="1.5" fill="#FBF7EE"/>
+      <rect x="126" y="18" width="30" height="104" rx="4" fill="#16352B"/><rect x="131" y="36" width="20" height="12" rx="1.5" fill="#E6B23B"/>
+      <rect x="162" y="32" width="40" height="90" rx="4" fill="#FBF7EE" stroke="#16352B" stroke-width="1"/>
+      <rect x="208" y="4" width="32" height="118" rx="4" fill="#E6B23B"/>
+      <rect x="246" y="22" width="42" height="100" rx="4" fill="#16352B"/><rect x="251" y="40" width="32" height="12" rx="1.5" fill="#F3EBDD"/>
+      <rect x="294" y="38" width="30" height="84" rx="4" fill="#B83A2B"/>
+      <rect x="330" y="12" width="38" height="110" rx="4" fill="#FBF7EE" stroke="#16352B" stroke-width="1"/>
+      <rect x="-8" y="122" width="386" height="9" rx="3" fill="#F3EBDD" opacity="0.9"/>
+    </g>
+    <text x="1030" y="872" font-size="11" fill="#F3EBDD" opacity="0.72">Original vector spines in paper, ink, vermilion and mustard.</text>
+    <text x="1030" y="900" font-size="11" fill="#F3EBDD" opacity="0.72">Asymmetric 1.1 / 0.9 split · 12-col grid · fine rules · no stock imagery.</text>
+    <text x="1030" y="928" font-size="11" fill="#F3EBDD" opacity="0.72">The ledger card and receipt labels carry the product truth.</text>
+  </g>
+  <!-- footer -->
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#4C5E54">
+    <text x="64" y="1024">TomeTally is a fictional product. All content and artwork on this board are original synthetic inputs for a Visual Coding task.</text>
+    <text x="1536" y="1024" text-anchor="end">BOARD 01 / 01</text>
+  </g>
+</svg>

@@ -1,0 +1,124 @@
+{
+  "schema": "tometally-bench-license-report-v1",
+  "generated_at": "2026-12-28T15:49:09.380375+00:00",
+  "original_license": {
+    "path": "provenance/LICENSE-ORIGINAL.md",
+    "present": true,
+    "ai_training_evaluation_modification_permission": true,
+    "sources_index": "provenance/SOURCES.md"
+  },
+  "manifest": {
+    "path": "provenance/manifest.sha256",
+    "entries": 31,
+    "verified": true,
+    "problems": [],
+    "errors": []
+  },
+  "third_party": {
+    "root_lock": {
+      "manifest": "package-lock.json",
+      "package_entries": 3,
+      "missing_license_entries": [],
+      "direct_dependencies": [
+        {
+          "name": "playwright",
+          "version": "1.49.1",
+          "locked_version": "1.49.1",
+          "license": "Apache-2.0",
+          "manifest": "package-lock.json",
+          "notice": "licenses/playwright-LICENSE.txt"
+        }
+      ]
+    },
+    "site_lock": {
+      "manifest": "reference/tometally-site/package-lock.json",
+      "package_entries": 109,
+      "missing_license_entries": [],
+      "direct_dependencies": [
+        {
+          "name": "@vitejs/plugin-react",
+          "version": "4.3.4",
+          "locked_version": "4.3.4",
+          "license": "MIT",
+          "manifest": "reference/tometally-site/package-lock.json",
+          "notice": "licenses/vite-plugin-react-LICENSE.txt"
+        },
+        {
+          "name": "react",
+          "version": "18.3.1",
+          "locked_version": "18.3.1",
+          "license": "MIT",
+          "manifest": "reference/tometally-site/package-lock.json",
+          "notice": "licenses/react-LICENSE.txt"
+        },
+        {
+          "name": "react-dom",
+          "version": "18.3.1",
+          "locked_version": "18.3.1",
+          "license": "MIT",
+          "manifest": "reference/tometally-site/package-lock.json",
+          "notice": "licenses/react-dom-LICENSE.txt"
+        },
+        {
+          "name": "vite",
+          "version": "5.4.21",
+          "locked_version": "5.4.21",
+          "license": "MIT",
+          "manifest": "reference/tometally-site/package-lock.json",
+          "notice": "licenses/vite-LICENSE.md"
+        }
+      ]
+    },
+    "lock_package_entries": 112,
+    "missing_license_entries": [],
+    "direct_dependencies": [
+      {
+        "name": "playwright",
+        "version": "1.49.1",
+        "locked_version": "1.49.1",
+        "license": "Apache-2.0",
+        "manifest": "package-lock.json",
+        "notice": "licenses/playwright-LICENSE.txt"
+      },
+      {
+        "name": "@vitejs/plugin-react",
+        "version": "4.3.4",
+        "locked_version": "4.3.4",
+        "license": "MIT",
+        "manifest": "reference/tometally-site/package-lock.json",
+        "notice": "licenses/vite-plugin-react-LICENSE.txt"
+      },
+      {
+        "name": "react",
+        "version": "18.3.1",
+        "locked_version": "18.3.1",
+        "license": "MIT",
+        "manifest": "reference/tometally-site/package-lock.json",
+        "notice": "licenses/react-LICENSE.txt"
+      },
+      {
+        "name": "react-dom",
+        "version": "18.3.1",
+        "locked_version": "18.3.1",
+        "license": "MIT",
+        "manifest": "reference/tometally-site/package-lock.json",
+        "notice": "licenses/react-dom-LICENSE.txt"
+      },
+      {
+        "name": "vite",
+        "version": "5.4.21",
+        "locked_version": "5.4.21",
+        "license": "MIT",
+        "manifest": "reference/tometally-site/package-lock.json",
+        "notice": "licenses/vite-LICENSE.md"
+      }
+    ],
+    "direct_without_license": [],
+    "missing_notice_files": [],
+    "bundled_font_files": [],
+    "runtime_external_reference_count": 0,
+    "runtime_external_references": []
+  },
+  "unattributed": 0,
+  "verdict": "PASS"
+}

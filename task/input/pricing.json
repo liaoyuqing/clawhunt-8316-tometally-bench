@@ -1,0 +1,70 @@
+{
+  "schema": "tometally-bench-pricing-v1",
+  "currency": "USD",
+  "synthetic": true,
+  "note": "Illustrative prices for a fictional product. Amounts are whole US dollars.",
+  "billing": {
+    "default": "monthly",
+    "options": [
+      {
+        "id": "monthly",
+        "label": "Monthly"
+      },
+      {
+        "id": "annual",
+        "label": "Annual",
+        "helper": "Save up to 21%"
+      }
+    ]
+  },
+  "plans": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "audience": "For one room and a good ledger.",
+      "monthly": 19,
+      "annual": 15,
+      "annualTotal": 180,
+      "featured": false,
+      "features": [
+        "Up to 750 titles",
+        "One register",
+        "Stock and pre-order desk",
+        "Email support"
+      ]
+    },
+    {
+      "id": "studio",
+      "name": "Studio",
+      "audience": "For a busy shop with a standing-order list.",
+      "monthly": 47,
+      "annual": 39,
+      "annualTotal": 468,
+      "featured": true,
+      "ribbon": "Most booksellers start here",
+      "features": [
+        "Everything in Starter",
+        "Unlimited titles",
+        "Two registers",
+        "Standing-order subscriptions",
+        "Events and waitlists"
+      ]
+    },
+    {
+      "id": "shopfront",
+      "name": "Shopfront",
+      "audience": "For two doors and a back room in each.",
+      "monthly": 103,
+      "annual": 86,
+      "annualTotal": 1032,
+      "featured": false,
+      "features": [
+        "Everything in Studio",
+        "Up to ten doors",
+        "Shared purchasing",
+        "Permissions and audit trail",
+        "Priority onboarding"
+      ]
+    }
+  ]
+}

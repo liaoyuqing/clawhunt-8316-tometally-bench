@@ -1,0 +1,88 @@
+{
+  "schema": "tometally-bench-mutant-summary-v1",
+  "generated_at": "2026-12-28T15:37:08.437Z",
+  "note": "Mutants are built from the reference source in a temporary copy and scored by the same evaluator. No mutant report is hand-edited.",
+  "mutants": [
+    {
+      "id": "wrong-price",
+      "title": "Annual prices and totals do not match the supplied pricing data",
+      "expected_failures": [
+        "F2",
+        "Q1"
+      ],
+      "failed_rules": [
+        "F2",
+        "Q1"
+      ],
+      "missing_expected": [],
+      "unexpected_failures": [],
+      "passed": 10,
+      "total": 12,
+      "evaluator_exit": 1,
+      "build_exit": 0,
+      "behaved_as_expected": true,
+      "report": "rubric/evidence/mutant-scores/wrong-price.json"
+    },
+    {
+      "id": "mobile-overflow",
+      "title": "Mobile hero is forced wider than the viewport",
+      "expected_failures": [
+        "V3",
+        "Q2"
+      ],
+      "failed_rules": [
+        "V3",
+        "Q2"
+      ],
+      "missing_expected": [],
+      "unexpected_failures": [],
+      "passed": 10,
+      "total": 12,
+      "evaluator_exit": 1,
+      "build_exit": 0,
+      "behaved_as_expected": true,
+      "report": "rubric/evidence/mutant-scores/mobile-overflow.json"
+    },
+    {
+      "id": "invalid-email-accepted",
+      "title": "Email validation accepts a value without a dot-separated suffix",
+      "expected_failures": [
+        "F3"
+      ],
+      "failed_rules": [
+        "F3"
+      ],
+      "missing_expected": [],
+      "unexpected_failures": [],
+      "passed": 11,
+      "total": 12,
+      "evaluator_exit": 1,
+      "build_exit": 0,
+      "behaved_as_expected": true,
+      "report": "rubric/evidence/mutant-scores/invalid-email-accepted.json"
+    },
+    {
+      "id": "missing-hero-panel",
+      "title": "The original hero product panel and bookcase art are hidden",
+      "expected_failures": [
+        "V1",
+        "V2"
+      ],
+      "failed_rules": [
+        "V1",
+        "V2"
+      ],
+      "missing_expected": [],
+      "unexpected_failures": [],
+      "passed": 10,
+      "total": 12,
+      "evaluator_exit": 1,
+      "build_exit": 0,
+      "behaved_as_expected": true,
+      "report": "rubric/evidence/mutant-scores/missing-hero-panel.json"
+    }
+  ],
+  "all_behaved_as_expected": true,
+  "passed": 4,
+  "total": 4
+}

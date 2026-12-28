@@ -1,0 +1,78 @@
+{
+  "schema": "tometally-bench-mutants-v1",
+  "base": "reference/tometally-site",
+  "note": "Each mutant is built from the reference source after the listed textual edits. The evaluator must fail every expected rule and pass every other rule.",
+  "mutants": [
+    {
+      "id": "wrong-price",
+      "title": "Annual prices and totals do not match the supplied pricing data",
+      "expected_failures": [
+        "F2",
+        "Q1"
+      ],
+      "edits": [
+        {
+          "file": "src/data.js",
+          "find": "\"annual\": 15,\n    \"annualTotal\": 180",
+          "replace": "\"annual\": 16,\n    \"annualTotal\": 192"
+        },
+        {
+          "file": "src/data.js",
+          "find": "\"annual\": 39,\n    \"annualTotal\": 468",
+          "replace": "\"annual\": 40,\n    \"annualTotal\": 480"
+        },
+        {
+          "file": "src/data.js",
+          "find": "\"annual\": 86,\n    \"annualTotal\": 1032",
+          "replace": "\"annual\": 87,\n    \"annualTotal\": 1044"
+        }
+      ],
+      "append": []
+    },
+    {
+      "id": "mobile-overflow",
+      "title": "Mobile hero is forced wider than the viewport",
+      "expected_failures": [
+        "V3",
+        "Q2"
+      ],
+      "edits": [],
+      "append": [
+        {
+          "file": "src/styles.css",
+          "content": "\n@media (max-width: 640px) {\n  .hero {\n    min-width: 760px;\n  }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "invalid-email-accepted",
+      "title": "Email validation accepts a value without a dot-separated suffix",
+      "expected_failures": [
+        "F3"
+      ],
+      "edits": [
+        {
+          "file": "src/App.jsx",
+          "find": "const EMAIL_PATTERN = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;",
+          "replace": "const EMAIL_PATTERN = /.*/;"
+        }
+      ],
+      "append": []
+    },
+    {
+      "id": "missing-hero-panel",
+      "title": "The original hero product panel and bookcase art are hidden",
+      "expected_failures": [
+        "V1",
+        "V2"
+      ],
+      "edits": [],
+      "append": [
+        {
+          "file": "src/styles.css",
+          "content": "\n.hero-panel {\n  display: none !important;\n}\n"
+        }
+      ]
+    }
+  ]
+}

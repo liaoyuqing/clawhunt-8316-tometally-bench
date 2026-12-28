@@ -1,0 +1,21 @@
+{
+  "name": "tometally-reference-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Original React + Vite reference landing page for the TomeTally SaaS Visual Coding task.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:e2e": "node ../../rubric/checks/evaluator.mjs --dist dist --out ../test-results/reference-score.json --screenshots ../test-results/screenshots"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.3.4",
+    "vite": "5.4.21"
+  }
+}

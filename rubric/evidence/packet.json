@@ -1,0 +1,41 @@
+{
+  "schema": "tometally-bench-packet-v1",
+  "generated_at": "2026-12-28T15:49:10.087372+00:00",
+  "root": ".",
+  "four_parts": {
+    "brief": "task/brief.md",
+    "inputs": "task/input/",
+    "reference": "reference/tometally-site/",
+    "rubric": "rubric/rubric.md"
+  },
+  "counts": {
+    "brief_chars": 12415,
+    "board_width": 1600,
+    "board_height": 1040,
+    "features": 3,
+    "testimonials": 3,
+    "faqs": 5,
+    "reference_src_files": 5,
+    "mutants": 4,
+    "mutant_rule_coverage": 7,
+    "screenshots": 13
+  },
+  "category_counts": {
+    "visual": 4,
+    "functional": 5,
+    "quantitative": 3
+  },
+  "covered_mutant_failures": [
+    "F2",
+    "F3",
+    "Q1",
+    "Q2",
+    "V1",
+    "V2",
+    "V3"
+  ],
+  "failures": [],
+  "notes": [],
+  "packet": "PASS",
+  "four_parts_count": 4
+}

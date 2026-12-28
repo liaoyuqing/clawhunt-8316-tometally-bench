@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+const root = 'E:/AI接单/Clawhunt/delivery/work/8316/repo';
+const svg = await fs.readFile(path.join(root, 'task/input/reference-board.svg'), 'utf8');
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1040 }, deviceScaleFactor: 1 });
+await page.setContent('<!doctype html><html><body style="margin:0">' + svg + '</body></html>');
+await page.evaluate(() => document.fonts.ready);
+await page.screenshot({ path: path.join(root, 'task/input/reference-board.png'), clip: { x: 0, y: 0, width: 1600, height: 1040 } });
+await browser.close();
+console.log('board rendered');
