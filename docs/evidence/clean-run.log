@@ -1,0 +1,60 @@
+=== TomeTally clean-environment verification transcript ===
+date=2026-12-28T23:41:02+08:00 (Asia/Shanghai)
+cwd=clean copy of the repository (node_modules excluded before the run)
+node=v22.22.2 npm=11.12.1 git=git version 2.54.0.windows.1
+os=Microsoft Windows 11 Pro 10.0.26300
+browser=Microsoft Edge (Playwright channel msedge), headless; reported by evaluator via browser.version()
+note=This clean copy starts with no node_modules; all dependencies are installed by npm ci from the two lockfiles.
+
+=== [1] npm ci (root; installs playwright 1.49.1) ===
+added 2 packages in 3s
+EXIT=0 elapsed_s=4.3
+
+=== [2] npm ci --prefix reference/tometally-site ===
+added 62 packages in 13s
+EXIT=0 elapsed_s=14.3
+
+=== [3] npm run build --prefix reference/tometally-site ===
+vite v5.4.21 building for production...
+transforming...
+33 modules transformed.
+dist/index.html                   0.70 kB | gzip:  0.42 kB
+dist/assets/index-BMHKGj8E.css   29.64 kB | gzip:  6.45 kB
+dist/assets/index-weL8wxj3.js   175.77 kB | gzip: 55.17 kB
+built in 1.21s
+EXIT=0 elapsed_s=5.8
+
+=== [4] python rubric/checks/check_packet.py --root . ===
+packet=PASS four_parts=4 checks=21 failures=0
+provenance=present two_story_roles=yes original_palette=yes data_matches_reference=yes
+EXIT=0
+
+=== [5] python scripts/check_licenses.py ===
+manifest_entries=31 manifest_verified=yes lock_packages=112 direct_deps=5 bundled_font_files=0 runtime_external_refs=0 unattributed=0
+ai_training_evaluation_modification_permission=yes license_report=provenance/license-report.json
+EXIT=0
+
+=== [6] node rubric/checks/evaluator.mjs --dist reference/tometally-site/dist --out rubric/evidence/reference-score.json --screenshots rubric/evidence/screenshots --label clean ===
+[tometally] clean 12/12 rules passed; verdict=pass; report=rubric/evidence/reference-score.json
+  V1 yes  title=yes, primary=yes, secondary=yes, panel=yes, scrollY=0
+  V2 yes  palette=match, type=match, art=456x488/33 spines
+  V3 yes  scrollWidth=390/390, heroColumns=1, cards=3+3, h1=350x102
+  V4 yes  menu=clear/links=3/alpha=1, modal=clear/scrim=0.76/focus=true/close=44x44
+  F1 yes  desktopPricing=navigated, desk=ok, questions=ok, breakpoint=ok, mobile-open=true, escape=false/focus=true, mobile-link=navigated
+  F2 yes  monthly=ok, annual=ok, restored=ok, pressed=ok
+  F3 yes  empty={"dialogVisible":true,"formVisible":true,"successVisible":false,"invalidCount":4,"invalidFields":["booking-name","booking-email","booking-bookshop","booking-doors"],"focusInForm":true}, dialog=true, form=true, success=false, invalid=true, error=Enter a valid email, like rowan@shop.example., focus=true
+  F4 yes  success=true, dialog=true, form=false, external=0, failed=0, closeFocus=true
+  F5 yes  questions=5/allClosed=true, question0 Enter=true/focus=true, Space=false/focus=true, question1 Space=true/focus=true, Enter=false/focus=true
+  Q1 yes  monthly=$19/$47/$103, annual=$15/$39/$86, totals=$180/$468/$1,032, input_consistent=true
+  Q2 yes  overflow=1440/1440 & 390/390, controls=20+24+26, min=44x44, below44=0, minContrast=5.34
+  Q3 yes  desktop=5 local/0 external/0 failed/0 console/0 page, mobile=4 local/0 external/0 failed/0 console/0 page
+EXIT=0 elapsed_s=34.5
+
+=== [7] npm run smoke:preview ===
+{"preview_started":true,"index_status":200,"built_asset_status":200,"port":4317}
+EXIT=0
+
+=== environment notes ===
+- npm emits a benign config warning for an unknown "minimum-release-age" setting in this shell; it does not affect exit codes or installs.
+- The evaluator runs Chromium without opening a port: request interception serves dist files from disk at an isolated test origin.
+- Times are wall-clock for this machine and vary slightly between runs.
